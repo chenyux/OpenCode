@@ -1,0 +1,17 @@
+{
+  "name": "ai-draw-guess",
+  "version": "1.0.0",
+  "description": "AI Draw Guess Game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.1",
+    "socket.io": "^4.7.2"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {}
+}

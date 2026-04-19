@@ -1,0 +1,112 @@
+Resource
+    Home        https://opencode.ai
+    Download    https://opencode.ai/download
+    Document    https://opencode.ai/docs/zh-cn/
+    GitHub      https://github.com/anomalyco/opencode
+
+
+
+Installation                https://opencode.ai/download
+------------
+[1] OpenCode 终端
+    curl -fsSL https://opencode.ai/install | bash
+    npm i -g opencode-ai
+    bun add -g opencode-ai
+    brew install anomalyco/tap/opencode
+    paru -S opencode
+[2] OpenCode 桌面版 (Beta)
+    brew install --cask opencode-desktop
+    macOS (Apple Silicon)   https://opencode.ai/zh/download/stable/darwin-aarch64-dmg
+    macOS (Intel)           https://opencode.ai/zh/download/stable/darwin-x64-dmg
+    Windows (x64)           https://opencode.ai/zh/download/stable/windows-x64-nsis
+    Linux (.deb)            https://opencode.ai/zh/download/stable/linux-x64-deb
+    Linux (.rpm)            https://opencode.ai/zh/download/stable/linux-x64-rpm
+[3] OpenCode 扩展
+    VS Code                 https://opencode.ai/docs/zh-cn/ide/
+    Cursor                  https://opencode.ai/docs/zh-cn/ide/
+    Zed                     https://opencode.ai/docs/zh-cn/ide/
+    Windsurf                https://opencode.ai/docs/zh-cn/ide/
+    VSCodium                https://opencode.ai/docs/zh-cn/ide/
+[4] OpenCode 集成
+    GitHub                  https://opencode.ai/docs/zh-cn/github/
+    GitLab                  https://opencode.ai/docs/zh-cn/gitlab/
+
+
+以 [1] OpenCode 终端为例：  https://opencode.ai/docs/zh-cn/
+    Bash (Linux, WSL)
+        curl -fsSL https://opencode.ai/install | bash
+
+    Node.js
+        npm install -g opencode-ai
+        bun install -g opencode-ai
+        pnpm install -g opencode-ai
+        yarn global add opencode-ai
+
+    Homebrew (macOS / Linux)
+        brew install anomalyco/tap/opencode
+
+    Arch Linux
+        sudo pacman -S opencode           # Arch Linux (Stable)
+        paru -S opencode-bin              # Arch Linux (Latest from AUR)
+
+    Windows
+        choco install opencode                      # 很慢
+            软件包目录 C:\ProgramData\chocolatey\lib
+        scoop install opencode
+        npm install -g opencode-ai
+        mise use -g github:anomalyco/opencode
+        winget install opencode                     # 稍快
+            例：
+                以管理员身份打开 Windows Powershell
+                winget install SST.opencode                 # 使用 ID，而不是名称（有歧义）
+                        名称     ID                  源
+                    -----------------------------------
+                    OpenCode SST.OpenCodeDesktop winget
+                    opencode SST.opencode        winget
+
+                软件包目录 C:\Users\chenyux\AppData\Local\Microsoft\WinGet\Packages
+                会自动更新 $PATH，需要重启 Powershell 生效
+
+    Docker
+        docker run -it --rm ghcr.io/anomalyco/opencode
+
+
+
+
+
+Pricing
+-------
+Go      https://opencode.ai/zh/go
+    首月 $5，之后 $10/月，提供充裕的额度，并可可靠地访问 GLM-5.1、GLM-5、Kimi K2.5、MiMo-V2-Pro、MiMo-V2-Omni、Qwen3.5 Plus、Qwen3.6 Plus、MiniMax M2.5 和 MiniMax M2.7 等开源模型。
+
+Zen     https://opencode.ai/zh/zen
+    按量付费, 充值 $20 (+ $1.23 银行卡手续费)
+
+
+
+Models
+------
+    Big Pickle                  Free
+    MiniMax M2.5 Free           Free
+    Nemotron 3 Super Free       Free
+
+    OpenCode Zen
+    OpenCode Go
+    OpenAI
+    GitHub Copilot
+    Anthropic
+    Google
+
+
+Context
+    @xxx.py         引用项目中的文件, @后面直接跟文件名
+    @xxx.py#L10-20  引用文件中10-20行，Ctrl+Alt+K
+
+
+
+OpenRouter.ai       https://openrouter.ai/models
+    第三方 Model Hub
+
+Oh My OpenCode
+    
+
