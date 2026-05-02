@@ -3,7 +3,7 @@ Resource
     Download    https://opencode.ai/download
     Document    https://opencode.ai/docs/zh-cn/
     GitHub      https://github.com/anomalyco/opencode
-
+                https://github.com/anomalyco/opencode/releases/
 
 
 Installation                https://opencode.ai/download
@@ -53,7 +53,13 @@ Installation                https://opencode.ai/download
         choco install opencode                      # 很慢
             软件包目录 C:\ProgramData\chocolatey\lib
         scoop install opencode
-        npm install -g opencode-ai
+        npm install -g opencode-ai                  # 快，版本新
+            确认：
+                opencode-ai -v
+                Get-Command opencode
+                    CommandType     Name            Version    Source
+                    -----------     ----            -------    ------
+                    ExternalScript  opencode.ps1               C:\Users\chenyux\AppData\Roaming\fnm\node-versions\v22.14.0\installation\opencode.ps1            
         mise use -g github:anomalyco/opencode
         winget install opencode                     # 稍快
             例：
@@ -98,10 +104,182 @@ Models
     Google
 
 
-Context
+
+
+
+CLI
+---
+    opencode --help
+                                    ▄
+    █▀▀█ █▀▀█ █▀▀█ █▀▀▄ █▀▀▀ █▀▀█ █▀▀█ █▀▀█
+    █  █ █  █ █▀▀▀ █  █ █    █  █ █  █ █▀▀▀
+    ▀▀▀▀ █▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀
+
+    Commands:
+    opencode completion          generate shell completion script
+    opencode acp                 start ACP (Agent Client Protocol) server
+    opencode mcp                 manage MCP (Model Context Protocol) servers
+    opencode [project]           start opencode tui                                          [default]
+    opencode attach <url>        attach to a running opencode server
+    opencode run [message..]     run opencode with a message
+    opencode debug               debugging and troubleshooting tools
+    opencode providers           manage AI providers and credentials                   [aliases: auth]
+    opencode agent               manage agents
+    opencode upgrade [target]    upgrade opencode to the latest or a specific version
+    opencode uninstall           uninstall opencode and remove all related files
+    opencode serve               starts a headless opencode server
+    opencode web                 start opencode server and open web interface
+    opencode models [provider]   list all available models
+    opencode stats               show token usage and cost statistics
+    opencode export [sessionID]  export session data as JSON
+    opencode import <file>       import session data from JSON file or URL
+    opencode github              manage GitHub agent
+    opencode pr <number>         fetch and checkout a GitHub PR branch, then run opencode
+    opencode session             manage sessions
+    opencode plugin <module>     install plugin and update config                      [aliases: plug]
+    opencode db                  database tools
+
+    Positionals:
+    project  path to start opencode in                                                        [string]
+
+    Options:
+    -h, --help         show help                                                             [boolean]
+    -v, --version      show version number                                                   [boolean]
+        --print-logs   print logs to stderr                                                  [boolean]
+        --log-level    log level                  [string] [choices: "DEBUG", "INFO", "WARN", "ERROR"]
+        --pure         run without external plugins                                          [boolean]
+        --port         port to listen on                                         [number] [default: 0]
+        --hostname     hostname to listen on                           [string] [default: "127.0.0.1"]
+        --mdns         enable mDNS service discovery (defaults hostname to 0.0.0.0)
+                                                                            [boolean] [default: false]
+        --mdns-domain  custom domain name for mDNS service (default: opencode.local)
+                                                                    [string] [default: "opencode.local"]
+        --cors         additional domains to allow for CORS                      [array] [default: []]
+    -m, --model        model to use in the format of provider/model                           [string]
+    -c, --continue     continue the last session                                             [boolean]
+    -s, --session      session id to continue                                                 [string]
+        --fork         fork the session when continuing (use with --continue or --session)   [boolean]
+        --prompt       prompt to use                                                          [string]
+        --agent        agent to use                                                           [string]
+
+
+
+
+
+
+
+
+
+
+
+TUI
+---
+启动
+    opencode
+    opencode /path/to/project       # 指定工作目录
+        Give me a quick summary of the codebase.
+
+引用
     @xxx.py         引用项目中的文件, @后面直接跟文件名
     @xxx.py#L10-20  引用文件中10-20行，Ctrl+Alt+K
+        How is auth handled in @packages/functions/src/api/index.ts? 
 
+Shell
+    ! ls -al
+
+命令
+    /agent      Switch agent
+    /compact    Compact session
+                    压缩当前会话。别名：/summarize
+    /connent    Connect provider
+                    将提供商添加到 OpenCode。允许您从可用的提供商中选择并添加其 API 密钥
+    /copy       Copy session transcript
+    /editor     Open editor
+                    打开外部编辑器来编写消息。使用 EDITOR 环境变量中设置的编辑器
+    /exit       Exit the app
+                别名：/quit、/q
+    /export     Export session transcript
+                    将当前对话导出为 Markdown 并在默认编辑器中打开。使用 EDITOR 环境变量中设置的编辑器
+    /fork       Fork from message
+    /help       Help 
+    /init       guided AGENTS.md setup
+    /mcps       Toggle MCPs
+    /models     Switch model
+                    列出可用模型
+    /new        New session
+                    开始新的会话。别名：/clear
+    /redo       Redo
+                    重做之前撤销的消息。仅在使用 /undo 后可用，所有文件更改也会被恢复
+    /rename     Rename session
+    /review     Review changes [commit|branch|pr], defaults to uncommitted
+    /sessions   Switch session
+                    列出会话并在会话之间切换。别名：/resume、/continue
+    /share      Share session
+                    分享当前会话
+    /skills     Skills
+    /status     View status
+    /themes     Switch theme
+                    列出可用主题
+    /thinking   Show/Hide thinking
+                    切换对话中思考/推理块的可见性。启用后，您可以看到支持扩展思考的模型的推理过程
+    /timeline   Jump to message
+    /timestamps Show/Hide timestamps
+    /undo       Undo previous message
+                    撤销对话中的最后一条消息。移除最近的用户消息、所有后续响应以及所有文件更改，所做的任何文件更改也会被还原
+
+
+
+编辑器设置
+    /editor 和 /export 命令都使用 EDITOR 环境变量中指定的编辑器。
+
+    - Linux/macOS
+        # Example for nano or vim
+        export EDITOR=nano
+        export EDITOR=vim
+
+        # For GUI editors, VS Code, Cursor, VSCodium, Windsurf, Zed, etc.
+        # include --wait
+        export EDITOR="code --wait"
+
+        要使其永久生效，请将其添加到您的 shell 配置文件中； ~/.bashrc、~/.zshrc 等。
+
+    - Windows(CMD)
+        set EDITOR=notepad
+
+        # For GUI editors, VS Code, Cursor, VSCodium, Windsurf, Zed, etc.
+        # include --wait
+        set EDITOR=code --wait
+
+        要使其永久生效，请使用系统属性 > 环境变量。
+        
+    - Windows(Powershell)
+        $env:EDITOR = "notepad"
+
+        # For GUI editors, VS Code, Cursor, VSCodium, Windsurf, Zed, etc.
+        # include --wait
+        $env:EDITOR = "code --wait"
+
+        要使其永久生效，请将其添加到您的 PowerShell 配置文件中。
+
+
+    常用的编辑器选项包括：
+        code - Visual Studio Code
+        cursor - Cursor
+        windsurf - Windsurf
+        nvim - Neovim 编辑器
+        vim - Vim 编辑器
+        nano - Nano 编辑器
+        notepad - Notepad（Windows 记事本）
+        subl - Sublime Text
+
+    某些编辑器（如 VS Code）需要以 --wait 标志启动
+    某些编辑器需要命令行参数才能以阻塞模式运行。--wait 标志使编辑器进程阻塞直到关闭
+
+
+
+
+Opencode Antigravity    https://github.com/NoeFabris/opencode-antigravity-auth
+    Antigravity + Gemini CLI OAuth Plugin for Opencode
 
 
 OpenRouter.ai       https://openrouter.ai/models
@@ -109,4 +287,35 @@ OpenRouter.ai       https://openrouter.ai/models
 
 Oh My OpenCode
     
+
+
+
+
+
+
+
+
+
+
+
+
+
+学习
+-----------------
+
+https://www.youtube.com/watch?v=ZYWs3PHyavI     Beginner's Guide to OpenCode | Claude Code Alternative
+https://www.youtube.com/watch?v=JYVTUU9ClUA     OpenCode详细攻略，开源版Claude Code，免费模型与神级插件
+https://www.youtube.com/watch?v=X7eOBJhHb6k     OpenCode & OpenWork 快速上手教程，让AI Agent接管你所有工作
+
+
+AI你画我猜网页游戏：创建一个在线在画我猜游戏，玩家可以在画布上画，AI 系统负责猜测画的是什么内容。技术栈: Node.js
+增加一个计时器，在第一次落笔时进行计时，如果超过20s游戏失败
+画笔可以调节颜色
+
+NoeFabris/opencode-antigravity-auth
+gemini-3-pro
+claude-opus-4.5-thinking
+
+OpenRouter
+GPT-5.2 Codex
 
